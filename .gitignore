@@ -1,0 +1,87 @@
+
+# ==================================================
+# STM32CubeIDE / Eclipse
+# ==================================================
+
+# Build output
+Debug/
+Release/
+build/
+cmake-build-*/
+
+# Eclipse workspace metadata
+.metadata/
+*.launch
+*.log
+
+# STM32CubeIDE temporary files
+.settings/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Indexer / IDE cache
+*.sc
+*.index
+*.pdom
+.cproject.*
+
+# ==================================================
+# Compiler output
+# ==================================================
+
+*.o
+*.obj
+*.d
+*.su
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.lst
+*.out
+*.a
+*.lib
+
+# ==================================================
+# Debugger
+# ==================================================
+
+*.launch
+*.trace
+*.debug
+
+# ==================================================
+# STM32CubeMX
+# ==================================================
+
+# Temporary generation files
+*.mxproject.tmp
+*.ioc.backup
+
+# ==================================================
+# CMake
+# ==================================================
+
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
+
+# ==================================================
+# OS generated files
+# ==================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==================================================
+# User-specific files
+# ==================================================
+
+*.user
+*.user.*
