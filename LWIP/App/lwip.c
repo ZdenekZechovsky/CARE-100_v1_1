@@ -63,6 +63,20 @@ osThreadAttr_t attributes;
 void MX_LWIP_Init(void)
 {
   /* IP addresses initialization */
+	IP_ADDRESS[0] = 10;
+	IP_ADDRESS[1] = 0;
+	IP_ADDRESS[2] = 0;
+	IP_ADDRESS[3] = 200;
+	NETMASK_ADDRESS[0] = 255;
+	NETMASK_ADDRESS[1] = 255;
+	NETMASK_ADDRESS[2] = 255;
+	NETMASK_ADDRESS[3] = 0;
+	GATEWAY_ADDRESS[0] = 10;
+	GATEWAY_ADDRESS[1] = 0;
+	GATEWAY_ADDRESS[2] = 0;
+	GATEWAY_ADDRESS[3] = 1;
+
+/*
   IP_ADDRESS[0] = 129;
   IP_ADDRESS[1] = 200;
   IP_ADDRESS[2] = 99;
@@ -75,7 +89,7 @@ void MX_LWIP_Init(void)
   GATEWAY_ADDRESS[1] = 0;
   GATEWAY_ADDRESS[2] = 0;
   GATEWAY_ADDRESS[3] = 0;
-
+*/
 /* USER CODE BEGIN IP_ADDRESSES */
 /* USER CODE END IP_ADDRESSES */
 
