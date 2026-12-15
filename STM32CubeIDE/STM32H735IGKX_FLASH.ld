@@ -45,8 +45,8 @@ MEMORY
 {
   ITCMRAM (xrw)    : ORIGIN = 0x00000000,   LENGTH = 64K
   DTCMRAM (xrw)    : ORIGIN = 0x20000000,   LENGTH = 128K
-  FLASH    (rx)    : ORIGIN = 0x08000000,   LENGTH = 1024K
-  RAM_D1  (xrw)    : ORIGIN = 0x24000000,   LENGTH = 320K
+  FLASH    (rx)    : ORIGIN = 0x08020000,   LENGTH = 1024K
+  RAM_D1  (xrw)    : ORIGIN = 0x24000000,   LENGTH = 288K
   RAM_D2  (xrw)    : ORIGIN = 0x30000000,   LENGTH = 32K
   RAM_D3  (xrw)    : ORIGIN = 0x38000000,   LENGTH = 16K
 }
@@ -59,7 +59,15 @@ SECTIONS
   {
     . = ALIGN(4);
     KEEP(*(.isr_vector)) /* Startup code */
-    . = ALIGN(4);
+    . = ALIGN(32);
+  } >FLASH
+  
+    /* 32B hlavicka pro CRC32 plynule navazuje na 0x080202A0 */
+  .app_header :
+  {
+    . = ALIGN(32);
+    KEEP(*(.app_header))
+    . = ALIGN(32);
   } >FLASH
 
   /* The program code and other data goes into FLASH */
@@ -87,7 +95,7 @@ SECTIONS
     *(.rodata*)        /* .rodata* sections (constants, strings, etc.) */
     . = ALIGN(4);
   } >FLASH
-  
+
   .ARM.extab (READONLY) : /* The READONLY keyword is only supported in GCC11 and later, remove it if using GCC10 or earlier. */
   {
     *(.ARM.extab* .gnu.linkonce.armextab.*)
@@ -138,7 +146,7 @@ SECTIONS
     . = ALIGN(4);
     _edata = .;        /* define a global symbol at data end */
   } >RAM_D1 AT> FLASH
-
+  
   /* Uninitialized data section */
   . = ALIGN(4);
   .bss :
@@ -165,18 +173,31 @@ SECTIONS
     . = . + _Min_Stack_Size;
     . = ALIGN(8);
   } >RAM_D1
-
-   .lwip_sec (NOLOAD) : {
-    . = ABSOLUTE(0x30000000);
-    *(.RxDecripSection) 
-    
-    . = ABSOLUTE(0x30000080);
-    *(.TxDecripSection)
-    
-    . = ABSOLUTE(0x30000100);
-    *(.Rx_PoolSection) 
-  } >RAM_D2
   
+  .lwip_sec (NOLOAD) : {
+  . = ABSOLUTE(0x30000000);
+  *(.RxDescripSection)
+  *(.RxDecripSection)
+
+  . = ABSOLUTE(0x30000200);
+  *(.TxDescripSection)
+  *(.TxDecripSection)
+
+  . = ABSOLUTE(0x30000400);
+  *(.RxBufSection)
+  *(.TxBufSection)
+  *(.RxArraySection)
+  *(.Rx_PoolSection)
+} >RAM_D2
+
+.RAM_D1 (NOLOAD) :
+  {
+    . = ALIGN(32);
+    *(.RAM_D1)
+    *(.RAM_D1*)
+    . = ALIGN(32);
+  } >RAM_D1
+
   /* Remove information from the standard libraries */
   /DISCARD/ :
   {
