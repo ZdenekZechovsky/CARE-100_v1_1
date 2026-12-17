@@ -47,6 +47,8 @@ typedef struct {
     uint16_t stack_free_eth_if;
     uint16_t stack_free_eth_link;
     uint16_t stack_free_tcpip;
+    /* Poslední změřené vytížení CPU (0..100 %) */
+    uint8_t  cpu_load_percent;
 } AppDiagSnapshot_t;
 
 /* Inicializace modulu (vytvoření mutexu) - volat před startem vláken */
@@ -59,6 +61,9 @@ void AppDiag_SetInitResult(int32_t lwip_status, int32_t srv_err, int32_t rx_err)
 /* Bezpečné získání konzistentní kopie a serializace do 37B UDP paketu */
 void AppDiag_GetSnapshot(AppDiagSnapshot_t *out_snap);
 void AppDiag_SerializePacket37B(uint8_t *out_buf);
+
+/* Volat periodicky 1x za 500–1000 ms (např. ze StartDefaultTask) */
+uint8_t AppDiag_UpdateCpuLoad(void);
 
 #endif /* APP_DIAG_H */
 

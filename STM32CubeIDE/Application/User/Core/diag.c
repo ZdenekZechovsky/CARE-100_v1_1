@@ -67,7 +67,7 @@ void AppDiag_SerializePacket37B(uint8_t *out_buf)
     AppDiag_GetSnapshot(&snap);
 
     /* Od payload[37] zbývá do konce 210B paketu 173 bajtů (využijeme 112 B) */
-    memset(out_buf, 0, 112);
+    memset(out_buf, 0, 116);
 
     /* --- 1. RTOS Uptime, Heap a volné Stacky vláken (offset 0..43) --- */
     put_u32_be(&out_buf[0],  snap.uptime_ms);                     /* payload[37..40]: Uptime [ms] */
@@ -121,6 +121,9 @@ void AppDiag_SerializePacket37B(uint8_t *out_buf)
         put_u32_be(&out_buf[108], (uint32_t)lwip_stats.memp[MEMP_NETCONN]->err); /* payload[145..148]: Chyby MEMP_NETCONN */
     }
 #endif
+
+    /* --- 6. Okamžitý CPU Load v % (offset 112..115) --- */
+    put_u32_be(&out_buf[112], (uint32_t)snap.cpu_load_percent);
 }
 
 void UdpServerTask(void *argument)

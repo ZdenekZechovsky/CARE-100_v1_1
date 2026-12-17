@@ -24,6 +24,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "app_init.h"
+#include "app_diag.h"
 #include <stdio.h>
 #include "lwip/netif.h"
 #include "lwip/ip4_addr.h"
@@ -434,6 +435,7 @@ int __io_putchar(int ch)
   return ch;
 }
 /* USER CODE END 4 */
+
 /* USER CODE BEGIN Header_StartDefaultTask */
 /**
   * @brief  Function implementing the defaultTask thread.
@@ -466,8 +468,9 @@ void StartDefaultTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
-    osDelay(100);
+    osDelay(1000);
     HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_3);
+    AppDiag_UpdateCpuLoad();
   }
   /* USER CODE END 5 */
 }
